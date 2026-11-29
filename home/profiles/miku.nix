@@ -44,9 +44,14 @@
     # OpenCode 2 desktop client (wraps the upstream .deb). The `opencode`
     # CLI itself still comes from mise.
     llm-agents.opencode2-desktop
+    llm-agents.herdr-app
+    llm-agents.herdr-core
 
     # Upstream flake wraps the release AppImage (x86_64/aarch64 Linux only).
     inputs.metrolist.packages.${stdenv.hostPlatform.system}.default
+
+    # Real-ESRGAN upscaler (CLI + GPUI app).
+    inputs.maizou.packages.${stdenv.hostPlatform.system}.default
 
     # `secret-tool` for Metrolist's saved-login flow; the keyring daemon
     # itself comes from services.gnome.gnome-keyring (see modules/hyprland).

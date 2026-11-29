@@ -108,11 +108,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794880663,
-        "narHash": "sha256-ilGtJvv4zXj9ctqXqtNRTHvKXVCgjCvHL9PE2m6gvPA=",
+        "lastModified": 1795740808,
+        "narHash": "sha256-tgnYJnlXdl936kfoy6UUCLR4tgmAnNd0dSexYv/VpBI=",
         "owner": "anomalyco",
         "repo": "hex",
-        "rev": "18e1051d0d23d4e493a5682078c207f15b919290",
+        "rev": "32770ec92cccb362b212717cee9282a20aaa0d3d",
         "type": "github"
       },
       "original": {
@@ -163,6 +163,26 @@
       "original": {
         "owner": "numtide",
         "repo": "llm-agents.nix",
+        "type": "github"
+      }
+    },
+    "maizou": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795226745,
+        "narHash": "sha256-3i/BmBRR2ElubFpOXrkxviquVKEXPSgjMV7BkcVIw+Q=",
+        "owner": "ninjawarrior1337",
+        "repo": "maizou",
+        "rev": "18e3e3f5f14d05290b79e1abb784708639201b4a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ninjawarrior1337",
+        "repo": "maizou",
         "type": "github"
       }
     },
@@ -280,6 +300,7 @@
         "hex": "hex",
         "home-manager": "home-manager",
         "llm-agents": "llm-agents",
+        "maizou": "maizou",
         "metrolist": "metrolist",
         "niri": "niri",
         "nix-darwin": "nix-darwin",

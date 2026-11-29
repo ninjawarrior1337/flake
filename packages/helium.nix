@@ -6,12 +6,12 @@
   runCommand,
   commandLineArgs ? [],
 }: let
-  version = "0.21.3.1";
+  version = "0.22.5.1";
   pname = "helium";
 
   src = fetchurl {
     url = "https://github.com/imputnet/helium-linux/releases/download/${version}/helium-${version}-x86_64.AppImage";
-    hash = "sha256-qFQFlsk6RGMWBWAvO8Tu2lv/g+saOosC5NBKTIRz4p0=";
+    hash = "sha256-l1vGVHSlvx1BDDa50OkUEjy+ZgkwQ8Ho213IaNNiOVU=";
   };
   appimageContents = appimageTools.extract {inherit pname version src;};
   unwrapped = appimageTools.wrapType2 {

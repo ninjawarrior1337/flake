@@ -40,6 +40,9 @@
     # YouTube Music desktop client (wraps the upstream release AppImage).
     metrolist.url = "github:MetrolistGroup/Metrolist";
     metrolist.inputs.nixpkgs.follows = "nixpkgs";
+
+    maizou.url = "github:ninjawarrior1337/maizou";
+    maizou.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs = inputs @ {flake-parts, ...}: let
