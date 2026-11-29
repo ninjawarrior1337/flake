@@ -11,6 +11,7 @@
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
     spicetify-nix.url = "github:Gerg-L/spicetify-nix";
+    spicetify-nix.inputs.nixpkgs.follows = "nixpkgs";
 
     zen-browser.url = "github:0xc000022070/zen-browser-flake";
     zen-browser.inputs.nixpkgs.follows = "nixpkgs";
@@ -35,7 +36,6 @@
     # systemd boot screen: live tree of pending jobs instead of log spew.
     bootvine.url = "git+https://codeberg.org/wvhulle/bootvine";
     bootvine.inputs.nixpkgs.follows = "nixpkgs";
-    bootvine.inputs.crane.follows = "nixpkgs";
 
     # YouTube Music desktop client (wraps the upstream release AppImage).
     metrolist.url = "github:MetrolistGroup/Metrolist";
@@ -163,7 +163,6 @@
         devShells.default = pkgs.mkShell {
           buildInputs = with pkgs; [
             inputs.agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
-            bfg-repo-cleaner
             nh
             just
           ];
