@@ -13,6 +13,7 @@ rust = "latest"
 uv = "latest"
 vp = "latest"
 python = "latest"
+"github:cachix/secretspec" = "latest"
 
 [tools."npm:@opencode/cli"]
 allow_builds = ["@opencode/cli"]
