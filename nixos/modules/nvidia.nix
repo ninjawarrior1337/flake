@@ -21,7 +21,7 @@
   };
 
   environment.systemPackages = with pkgs; [
-    nvtopPackages.full
+    nvtop
     nvidia-vaapi-driver
   ];
 

@@ -45,7 +45,7 @@ hl.monitor({
 
 -- Set programs that you use
 local terminal       = "ghostty"
-local fileManager    = "nautilus"
+local fileManager    = "luciole"
 local menu           = "hyprlauncher"
 local browser        = "helium"
 

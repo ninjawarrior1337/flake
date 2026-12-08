@@ -41,6 +41,11 @@
     metrolist.url = "github:MetrolistGroup/Metrolist";
     metrolist.inputs.nixpkgs.follows = "nixpkgs";
 
+    # Native Wayland file manager from Noctalia. Deliberately no
+    # `nixpkgs.follows`: overriding inputs changes the derivation hash and
+    # misses the noctalia cachix cache.
+    luciole.url = "github:noctalia-dev/luciole";
+
     maizou.url = "github:ninjawarrior1337/maizou";
     maizou.inputs.nixpkgs.follows = "nixpkgs";
   };

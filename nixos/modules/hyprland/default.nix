@@ -1,4 +1,13 @@
 {pkgs, inputs, ...}: {
+  imports = [inputs.luciole.nixosModules.default];
+
+  programs.luciole.enable = true;
+
+  nix.settings = {
+    extra-substituters = ["https://noctalia.cachix.org"];
+    extra-trusted-public-keys = ["noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="];
+  };
+
   programs.hyprland = {
     enable = true;
     xwayland.enable = true;
@@ -14,7 +23,6 @@
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
   services.gnome = {
-    sushi.enable = true;
     gnome-keyring.enable = true;
     at-spi2-core.enable = true;
   };
@@ -71,6 +79,5 @@
       seahorse
       showtime
       dconf-editor
-      nautilus
     ]);
 }
