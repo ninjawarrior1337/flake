@@ -79,5 +79,8 @@
       seahorse
       showtime
       dconf-editor
+      # niri's GlobalShortcuts support goes through xdg-desktop-portal-gnome,
+      # which expects GNOME Settings (gnome-control-center) to be installed.
+      gnome-control-center
     ]);
 }

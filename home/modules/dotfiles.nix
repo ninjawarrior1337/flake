@@ -26,6 +26,9 @@
       ".config/hypr"
       ".config/dms"
       ".config/vicinae"
+      # Only the palette: Luciole keeps its writable settings.toml/config in
+      # the same directory, so the directory itself must stay unmanaged.
+      ".config/luciole/colors.toml"
     ];
     mise = [".config/mise"];
     wallpapers = [".wallpapers"];
