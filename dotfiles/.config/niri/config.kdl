@@ -707,11 +707,11 @@ binds {
     // pastes the transcript. `start`/`stop` are used rather than `toggle` so a
     // stray press while already recording can't stop it early. Hex's user
     // service comes from programs.hex in the NixOS flake.
-    Mod+V {
-        press { spawn "hex" "dictation" "start"; }
-        release { spawn "hex" "dictation" "stop"; }
-    }
+    // Mod+V {
+    //     press { spawn "hex" "dictation" "start"; }
+    //     release { spawn "hex" "dictation" "stop"; }
+    // }
 
     // Paste the last dictation at the focused window without re-recording.
-    Mod+Alt+V repeat=false { spawn "hex" "paste-last"; }
+    // Mod+Alt+V repeat=false { spawn "hex" "paste-last"; }
 }

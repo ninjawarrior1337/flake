@@ -39,6 +39,7 @@
   home.packages = with pkgs; [
     kagi-cli
     zen-browser
+    llm-agents.t3code.unwrapped
     llm-agents.t3code.unwrapped.desktop
 
     # OpenCode 2 desktop client (wraps the upstream .deb). The `opencode`
