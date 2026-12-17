@@ -73,6 +73,7 @@ _: {
       "mpg123"
       "netcat"
       "nmap"
+      "openssh"
       "pinentry-mac"
       "postgrest"
       {
