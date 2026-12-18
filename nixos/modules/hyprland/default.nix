@@ -20,6 +20,16 @@
 
   services.gvfs.enable = true;
 
+  # Use Luciole as the FileChooser portal (the niri/hyprland modules supply the
+  # rest of each desktop's portal preferences).
+  xdg.portal.config = {
+    niri."org.freedesktop.impl.portal.FileChooser" = ["luciole" "gtk"];
+    hyprland = {
+      default = ["hyprland" "gtk"];
+      "org.freedesktop.impl.portal.FileChooser" = ["luciole" "gtk"];
+    };
+  };
+
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
   services.gnome = {
