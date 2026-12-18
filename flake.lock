@@ -140,11 +140,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797282178,
-        "narHash": "sha256-cFRxKADqLt843fJEy2YZ+EhGrsVqdIPz/bMDvXDeFFo=",
+        "lastModified": 1797560038,
+        "narHash": "sha256-oiCwRBSroTk6LAdZP/NNJGqcsRUuKzDnen/d6rQrRB8=",
         "owner": "anomalyco",
         "repo": "hex",
-        "rev": "f17ae231f0f87409724cdfe6eaaa178cee225c08",
+        "rev": "2b717b79df1ca91a08744eadc3645e94ac9e3b02",
         "type": "github"
       },
       "original": {
@@ -274,11 +274,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797283310,
-        "narHash": "sha256-VxXkvX2QZZ4ud/vQtbpAKuCeKpFg6yMHui53SFIpWSI=",
+        "lastModified": 1797563345,
+        "narHash": "sha256-KWDmebGPdnMrjYfWbRhaJI2/PYFv1ZZjBAzr97Lstbg=",
         "owner": "MetrolistGroup",
         "repo": "Metrolist",
-        "rev": "d161dfac7b8021d433a055ad481505a89369a5e5",
+        "rev": "9ee387b9a13fb3f98cbd42ba4e6af2bc4791ec61",
         "type": "github"
       },
       "original": {
