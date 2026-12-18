@@ -152,19 +152,6 @@
         };
       };
     };
-    # Large buffer for Metrolist only so it doesn't underrun under CPU load.
-    # The graph runs at the smallest quantum any active stream requests, so
-    # low-latency apps (osu!) are unaffected.
-    extraConfig.client."92-metrolist-latency" = {
-      "stream.rules" = [
-        {
-          matches = [{"application.name" = "Metrolist";}];
-          actions."update-props" = {
-            "node.latency" = "2048/48000";
-          };
-        }
-      ];
-    };
     extraConfig.pipewire = {
       "91-raop-discover" = {
         context.modules = [

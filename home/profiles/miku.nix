@@ -49,8 +49,6 @@
     llm-agents.herdr-core
 
     # Upstream flake wraps the release AppImage (x86_64/aarch64 Linux only).
-    # PipeWire latency for Metrolist is set via a client stream rule in
-    # nixos/configurations/miku/configuration.nix.
     inputs.metrolist.packages.${stdenv.hostPlatform.system}.default
 
     # Real-ESRGAN upscaler (CLI + GPUI app).
