@@ -1,0 +1,106 @@
+# tack pins: edit by hand or with tack add / rm; `tack update` writes pins.lock.json
+[shorturls]
+gh = "github:{path}"
+
+[inputs]
+
+[inputs.agenix]
+url = "gh:ryantm/agenix"
+group = "core"
+
+[inputs.agenix.follows]
+nixpkgs = "nixpkgs"
+
+# systemd boot screen: live tree of pending jobs instead of log spew.
+[inputs.bootvine]
+url = "git+https://codeberg.org/wvhulle/bootvine"
+group = "apps"
+
+[inputs.bootvine.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.flake-parts]
+url = "gh:hercules-ci/flake-parts"
+group = "core"
+
+[inputs.flake-parts.follows]
+nixpkgs-lib = "nixpkgs"
+
+[inputs.hex]
+url = "gh:anomalyco/hex"
+group = "apps"
+
+[inputs.hex.follows]
+home-manager = "home-manager"
+nixpkgs = "nixpkgs"
+
+[inputs.home-manager]
+url = "gh:nix-community/home-manager/master"
+group = "core"
+
+[inputs.home-manager.follows]
+nixpkgs = "nixpkgs"
+
+# numtide/llm-agents.nix#13798: opencode(2)-desktop 2.5.1 -> 2.6.4.
+# Dropped automatically by `tack update` once merged.
+[inputs.llm-agents]
+url = "gh:numtide/llm-agents.nix"
+group = "apps"
+patches = ["https://github.com/numtide/llm-agents.nix/pull/13798"]
+
+[inputs.llm-agents.follows]
+flake-parts = "flake-parts"
+
+# Native Wayland file manager from Noctalia. Deliberately no nixpkgs follows:
+# overriding inputs changes the derivation hash and misses the noctalia cachix cache.
+[inputs.luciole]
+url = "gh:noctalia-dev/luciole"
+group = "apps"
+
+[inputs.maizou]
+url = "gh:ninjawarrior1337/maizou"
+group = "apps"
+
+[inputs.maizou.follows]
+nixpkgs = "nixpkgs"
+
+# YouTube Music desktop client (wraps the upstream release AppImage).
+[inputs.metrolist]
+url = "gh:MetrolistGroup/Metrolist"
+group = "apps"
+
+[inputs.metrolist.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.niri]
+url = "gh:niri-wm/niri/main"
+group = "apps"
+
+[inputs.niri.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.nix-darwin]
+url = "gh:LnL7/nix-darwin"
+group = "core"
+
+[inputs.nix-darwin.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.nixpkgs]
+url = "gh:nixos/nixpkgs/nixos-unstable"
+group = "core"
+
+[inputs.spicetify-nix]
+url = "gh:Gerg-L/spicetify-nix"
+group = "apps"
+
+[inputs.spicetify-nix.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.zen-browser]
+url = "gh:0xc000022070/zen-browser-flake"
+group = "apps"
+
+[inputs.zen-browser.follows]
+home-manager = "home-manager"
+nixpkgs = "nixpkgs"

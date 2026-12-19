@@ -1,57 +1,13 @@
 {
   description = "Treelar's Flake";
 
-  inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-
-    flake-parts.url = "github:hercules-ci/flake-parts";
-    flake-parts.inputs.nixpkgs-lib.follows = "nixpkgs";
-
-    home-manager.url = "github:nix-community/home-manager/master";
-    home-manager.inputs.nixpkgs.follows = "nixpkgs";
-
-    spicetify-nix.url = "github:Gerg-L/spicetify-nix";
-    spicetify-nix.inputs.nixpkgs.follows = "nixpkgs";
-
-    zen-browser.url = "github:0xc000022070/zen-browser-flake";
-    zen-browser.inputs.nixpkgs.follows = "nixpkgs";
-    zen-browser.inputs.home-manager.follows = "home-manager";
-
-    agenix.url = "github:ryantm/agenix";
-    agenix.inputs.nixpkgs.follows = "nixpkgs";
-
-    nix-darwin.url = "github:LnL7/nix-darwin";
-    nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
-
-    llm-agents.url = "github:numtide/llm-agents.nix";
-    llm-agents.inputs.flake-parts.follows = "flake-parts";
-
-    niri.url = "github:niri-wm/niri/main";
-    niri.inputs.nixpkgs.follows = "nixpkgs";
-
-    hex.url = "github:anomalyco/hex";
-    hex.inputs.nixpkgs.follows = "nixpkgs";
-    hex.inputs.home-manager.follows = "home-manager";
-
-    # systemd boot screen: live tree of pending jobs instead of log spew.
-    bootvine.url = "git+https://codeberg.org/wvhulle/bootvine";
-    bootvine.inputs.nixpkgs.follows = "nixpkgs";
-
-    # YouTube Music desktop client (wraps the upstream release AppImage).
-    metrolist.url = "github:MetrolistGroup/Metrolist";
-    metrolist.inputs.nixpkgs.follows = "nixpkgs";
-
-    # Native Wayland file manager from Noctalia. Deliberately no
-    # `nixpkgs.follows`: overriding inputs changes the derivation hash and
-    # misses the noctalia cachix cache.
-    luciole.url = "github:noctalia-dev/luciole";
-
-    maizou.url = "github:ninjawarrior1337/maizou";
-    maizou.inputs.nixpkgs.follows = "nixpkgs";
-  };
-
-  outputs = inputs @ {flake-parts, ...}: let
-    inherit (inputs) nixpkgs home-manager nix-darwin llm-agents;
+  # Inputs are managed by tack: see .tack/pins.toml (`tack update`, `tack look`).
+  outputs = {self, ...} @ args: let
+    pins = (import ./.tack) {overrides = args.tackOverrides or {};};
+    # flake-parts derives `inputs'` from `self.inputs`, which is empty here
+    # because the real inputs live in tack rather than flake.lock.
+    inputs = pins // {self = self // {inputs = pins;};};
+    inherit (inputs) flake-parts nixpkgs home-manager nix-darwin llm-agents;
 
     user = "ninjawarrior1337";
     mkPackages = pkgs: {
@@ -170,6 +126,7 @@
             inputs.agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
             nh
             just
+            tack
           ];
         };
 

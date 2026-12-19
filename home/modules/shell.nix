@@ -14,6 +14,11 @@
         if [ -d "$HOME/.local/bin" ]; then
           export PATH="$HOME/.local/bin:$PATH"
         fi
+        if [ -z "$GH_TOKEN" ] && (( $+commands[gh] )); then
+          _gh_token="$(gh auth token 2>/dev/null)"
+          [ -n "$_gh_token" ] && export GH_TOKEN="$_gh_token"
+          unset _gh_token
+        fi
       '')
     ];
     oh-my-zsh = {
