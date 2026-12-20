@@ -33,9 +33,11 @@
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
   services.gnome = {
-    gnome-keyring.enable = true;
+    gnome-keyring.enable = false; # niri enables it by default; oo7 replaces it
     at-spi2-core.enable = true;
   };
+
+  services.oo7.enable = true;
 
   systemd.user.services.playerctld = {
     description = "playerctld last player tracking";

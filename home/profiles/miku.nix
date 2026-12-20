@@ -55,7 +55,7 @@
     inputs.maizou.packages.${stdenv.hostPlatform.system}.default
 
     # `secret-tool` for Metrolist's saved-login flow; the keyring daemon
-    # itself comes from services.gnome.gnome-keyring (see modules/hyprland).
+    # itself is oo7 (services.oo7, see modules/hyprland).
     libsecret
   ];
 
