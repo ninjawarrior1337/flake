@@ -33,6 +33,10 @@ _: {
         trusted = true;
       }
       {
+        name = "metrolistgroup/tap";
+        trusted = true;
+      }
+      {
         name = "oven-sh/bun";
         trusted = true;
       }
@@ -128,6 +132,7 @@ _: {
       "maccy"
       "macfuse"
       "macs-fan-control"
+      "metrolistgroup/tap/metrolist"
       "microsoft-teams"
       "moonlight"
       "mounty"
