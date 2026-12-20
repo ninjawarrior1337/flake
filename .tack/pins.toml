@@ -46,7 +46,6 @@ nixpkgs = "nixpkgs"
 [inputs.llm-agents]
 url = "gh:numtide/llm-agents.nix"
 group = "apps"
-patches = ["https://github.com/numtide/llm-agents.nix/pull/13798"]
 
 [inputs.llm-agents.follows]
 flake-parts = "flake-parts"
