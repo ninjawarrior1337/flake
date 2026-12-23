@@ -38,5 +38,7 @@
       libxfixes
       libxrandr
       libxcb
+      # libtinfo.so.6 for the wasi-sdk clang Zed uses to compile grammars
+      ncurses
     ]);
 }
