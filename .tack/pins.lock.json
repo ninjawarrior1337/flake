@@ -109,9 +109,9 @@
     "type": "github",
     "owner": "niri-wm",
     "repo": "niri",
-    "rev": "5e10102d8fb6c0273ac4993cf025c094972d601e",
-    "narHash": "sha256-SuBL/9I0OG7dN4e88aXGN/vrXq1u9ndENz5Dd8d6alM=",
-    "lastModified": 1797667636,
+    "rev": "7ad955d730e45ebe9eb1401e8101018522630cbb",
+    "narHash": "sha256-Wa4+ve8SIYgvjwkWizhZ7B68Cc9lyqrBnQV+hcZPfBY=",
+    "lastModified": 1798090153,
     "public": true
   },
   "nix-darwin": {
