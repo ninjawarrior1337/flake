@@ -2,10 +2,8 @@
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 {
-  config,
   pkgs,
   inputs,
-  user,
   ...
 }: {
   imports =
@@ -19,14 +17,28 @@
       inputs.self.modules.generic.base
     ]
     ++ (with inputs.self.modules.nixos; [
+      # system
+      user-account
+      locale
+      networking
+      tailscale
+      nix-maintenance
+      audio
       nvidia
-      gaming
-      ime
+      peripherals
+      containers
       virtualisation
+      flatpak
       # rtlsdr
+
+      # desktop
+      desktop
       # gnome
       # plasma
-      desktop
+      ime
+      gaming
+
+      # apps
       shell
       hex
     ]);
@@ -41,19 +53,7 @@
   boot.binfmt.emulatedSystems = ["aarch64-linux"];
 
   hardware.enableRedistributableFirmware = true;
-  hardware.bluetooth.enable = true;
-  hardware.bluetooth.powerOnBoot = true;
-  services.blueman.enable = true;
   hardware.nvidia.open = true;
-  hardware.opentabletdriver.enable = true;
-  hardware.flipperzero.enable = true;
-
-  # Grant the logged-in user access to Wacom tablets and the OpenTabletDriver
-  # (0ac3:ff0f) USB device via systemd-logind's uaccess tagging.
-  services.udev.extraRules = ''
-    SUBSYSTEM=="hidraw", ATTRS{idVendor}=="056a", TAG+="uaccess"
-    SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="0ac3", ATTR{idProduct}=="ff0f", TAG+="uaccess"
-  '';
 
   # Bootloader (Limine, see ./limine.nix).
   boot.loader.systemd-boot.enable = false;
@@ -77,32 +77,6 @@
 
   networking.hostName = "miku"; # Define your hostname.
   networking.hostId = "66cf12fc";
-  # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
-
-  # Configure network proxy if necessary
-  # networking.proxy.default = "http://user:password@proxy:port/";
-  # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
-
-  # Enable networking
-  networking.networkmanager.enable = true;
-
-  # Set your time zone.
-  time.timeZone = "America/Los_Angeles";
-
-  # Select internationalisation properties.
-  i18n.defaultLocale = "en_US.UTF-8";
-
-  i18n.extraLocaleSettings = {
-    LC_ADDRESS = "en_US.UTF-8";
-    LC_IDENTIFICATION = "en_US.UTF-8";
-    LC_MEASUREMENT = "en_US.UTF-8";
-    LC_MONETARY = "en_US.UTF-8";
-    LC_NAME = "en_US.UTF-8";
-    LC_NUMERIC = "en_US.UTF-8";
-    LC_PAPER = "en_US.UTF-8";
-    LC_TELEPHONE = "en_US.UTF-8";
-    LC_TIME = "en_US.UTF-8";
-  };
 
   # Enable the X11 windowing system.
   services.xserver.enable = true;
@@ -117,137 +91,21 @@
     };
   };
 
-  # Enable CUPS to print documents.
-  services.printing.enable = true;
-
-  # Enable sound with pipewire.
-  services.pulseaudio.enable = false;
-  security.rtkit.enable = true;
   security.polkit.enable = true;
-  services.pipewire = {
-    enable = true;
-    alsa.enable = true;
-    alsa.support32Bit = true;
-    pulse.enable = true;
-    wireplumber = {
-      extraConfig = {
-        "91-suspend-audio-disable" = {
-          "monitor.alsa.rules" = [
-            {
-              matches = [
-                {
-                  # Matches all sinks
-                  "node.name" = "~alsa_output.*";
-                }
-              ];
-              actions = {
-                "update-props" = {
-                  "session.suspend-timeout-seconds" = 0;
-                };
-              };
-            }
-          ];
-        };
-      };
-    };
-    extraConfig.pipewire = {
-      "91-raop-discover" = {
-        context.modules = [
-          {
-            name = "libpipewire-module-raop-discover";
-            args = {};
-          }
-        ];
-      };
-    };
-  };
 
   # Enable touchpad support (enabled default in most desktopManager).
   # services.xserver.libinput.enable = true;
 
-  # Define a user account. Don't forget to set a password with ‘passwd’.
-  users.users.${user} = {
-    isNormalUser = true;
-    description = "Treelar";
-    extraGroups = [
-      "networkmanager"
-      "wheel"
-      "docker"
-      "dialout"
-    ];
-    shell = pkgs.zsh;
-  };
-
   # List packages installed in system profile. To search, run:
   # $ nix search wget
-
-  # Open ports in the firewall.
-  networking.firewall.allowedTCPPorts = [
-    22
-    53317
-  ];
-  networking.firewall.allowedUDPPorts = [53317];
-  # Or disable the firewall altogether.
-  networking.firewall.enable = true;
-
-  # Trust the Tailnet — Tailnet peers are already authenticated/encrypted
-  # via WireGuard, so don't filter them like the open LAN/WAN.
-  networking.firewall.trustedInterfaces = ["tailscale0"];
-  # Open UDP 41641 for reliable Tailscale direct connections
-  # (otherwise peers fall back to slow DERP relays).
-  services.tailscale.openFirewall = true;
 
   # Allow SSH remote forwards (-R) to bind to non-loopback addresses
   # so other hosts can connect through miku (sshd GatewayPorts yes).
   services.openssh.settings.GatewayPorts = "yes";
 
-  virtualisation = {
-    docker = {
-      enable = true;
-    };
-    podman = {
-      enable = true;
-      defaultNetwork.settings.dns_enabled = true;
-    };
-    # waydroid.enable = true;
-  };
-
-  nix.settings = {
-    auto-optimise-store = true;
-    trusted-users = [
-      "root"
-      "@wheel"
-    ];
-  };
-
-  system.autoUpgrade = {
-    enable = false;
-    flake = "github:ninjawarrior1337/flake";
-    dates = "3:00";
-    flags = [
-      "--accept-flake-config"
-    ];
-
-    allowReboot = true;
-    rebootWindow = {
-      lower = "02:00";
-      upper = "05:00";
-    };
-  };
-
   services.zfs.autoScrub.enable = true;
   services.zfs.trim.enable = true;
   zramSwap.enable = true;
-
-  programs.nh = {
-    enable = true;
-    flake = "${config.users.users.${user}.home}/.flake";
-    clean = {
-      enable = true;
-      dates = "weekly";
-      extraArgs = "--keep-since 4d --keep 3";
-    };
-  };
 
   systemd.services.alsa-disable-auto-mute = {
     description = "Disable ALSA auto-mute and unmute the rear line-out";
@@ -276,14 +134,9 @@
     discord
 
     openiscsi
-    distrobox
 
     # For debugging and troubleshooting Secure Boot.
     sbctl
-
-    # flatpak stuff
-    flatpak-builder
-    appstream
 
     (pkgs.writeShellApplication {
       name = "toggle-output";
@@ -295,13 +148,10 @@
     })
   ];
 
-  services.pcscd.enable = true;
   programs.gnupg.agent = {
     enable = true;
   };
 
-  services.flatpak.enable = true;
-  services.tailscale.enable = true;
   services.mullvad-vpn.enable = true;
 
   # Drop a link to the current system configuration flake in to /etc.
