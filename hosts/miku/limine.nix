@@ -2,7 +2,7 @@
   ...
 }: {
   # Limine replaces systemd-boot on miku; systemd-boot is disabled in
-  # configuration.nix so only one bootloader owns the ESP.
+  # default.nix so only one bootloader owns the ESP.
   boot.loader.limine = {
     enable = true;
 
