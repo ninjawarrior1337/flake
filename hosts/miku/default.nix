@@ -33,6 +33,7 @@
     locale
     nix-maintenance
     peripherals
+    flatpak
   ]);
 
   programs.hex.enable = true;
@@ -147,10 +148,6 @@
     # For debugging and troubleshooting Secure Boot.
     sbctl
 
-    # flatpak stuff
-    flatpak-builder
-    appstream
-
     (pkgs.writeShellApplication {
       name = "toggle-output";
       runtimeInputs = with pkgs; [
@@ -165,7 +162,6 @@
     enable = true;
   };
 
-  services.flatpak.enable = true;
   services.mullvad-vpn.enable = true;
 
   # Drop a link to the current system configuration flake in to /etc.
