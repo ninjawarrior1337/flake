@@ -8,32 +8,30 @@
   user,
   ...
 }: {
-  imports =
-    (with inputs.self.modules.nixos; [
-      audio
-      networking
-      tailscale
-      containers
-      locale
-    ])
-    ++ [
-      ../../nixos/configurations/base.nix
-      ./hardware-configuration.nix
-      ./limine.nix
-      ../../nixos/modules/nvidia.nix
-      ../../nixos/modules/gaming.nix
-      ../../nixos/modules/ime.nix
-      ../../nixos/modules/virtualisation.nix
-      # ../../nixos/modules/rtlsdr.nix
-      # ../../nixos/modules/gnome
-      # ../../nixos/modules/plasma
-      ../../nixos/modules/hyprland
-      ./nix-ld.nix
-      ./zfs.nix
+  imports = [
+    ../../nixos/configurations/base.nix
+    ./hardware-configuration.nix
+    ./limine.nix
+    ../../nixos/modules/nvidia.nix
+    ../../nixos/modules/gaming.nix
+    ../../nixos/modules/ime.nix
+    ../../nixos/modules/virtualisation.nix
+    # ../../nixos/modules/rtlsdr.nix
+    # ../../nixos/modules/gnome
+    # ../../nixos/modules/plasma
+    ../../nixos/modules/hyprland
+    ./nix-ld.nix
+    ./zfs.nix
 
-      inputs.hex.nixosModules.hex
-      inputs.bootvine.nixosModules.default
-    ];
+    inputs.hex.nixosModules.hex
+    inputs.bootvine.nixosModules.default
+  ] ++ (with inputs.self.modules.nixos; [
+    audio
+    networking
+    tailscale
+    containers
+    locale
+  ]);
 
   programs.hex.enable = true;
 
