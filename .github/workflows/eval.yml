@@ -1,0 +1,34 @@
+name: Evaluate hosts
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  eval:
+    # Evaluation only: catches broken modules, options and pins without building
+    # the system closures. shiki evaluates fine from Linux.
+    name: ${{ matrix.host }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - host: miku
+            attr: nixosConfigurations.miku
+          - host: shiki
+            attr: darwinConfigurations.shiki
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Evaluate toplevel
+        run: nix eval --raw ".#${{ matrix.attr }}.config.system.build.toplevel.drvPath"
