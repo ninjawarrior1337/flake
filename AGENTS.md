@@ -122,6 +122,7 @@ This is a partial [dendritic](https://github.com/mightyiam/dendritic) layout: fe
 - Hosts import features by name: `imports = with inputs.self.modules.nixos; [desktop shell];`. Importing a feature turns it on; don't add `enable` options for that.
 - A feature with a system half and a home half has the system half pull in the other through `home-manager.sharedModules`, so hosts import it once (see `modules/apps/hex.nix`).
 - Registry modules are **not deduplicated**: import each at most once per host, including through other features (`base` already imports `fonts`; `devtools` already imports `devtools-core`, `zed` and `dev-apps`).
+- Don't name a feature after a module argument (`user`, `pkgs`, `inputs`, ...): the argument shadows it inside `with inputs.self.modules.nixos; [...]`.
 - To add a host, create `hosts/<name>/{default,home}.nix` and an entry in `modules/flake/hosts.nix`. The directory name must equal `networking.hostName`.
 
 CI (`.github/workflows/eval.yml`) evaluates both hosts on every push to `master` and on pull requests.
