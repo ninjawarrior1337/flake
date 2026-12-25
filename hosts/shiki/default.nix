@@ -5,10 +5,9 @@
   ...
 }: {
   imports = [
-    ../../nixos/configurations/base.nix
+    inputs.self.modules.generic.base
     ./brew.nix
-    ../../nixos/modules/darwin
-    ../../nixos/modules/fonts.nix
+    inputs.self.modules.darwin.macos-defaults
   ];
 
   networking.hostName = "shiki";

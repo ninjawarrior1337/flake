@@ -8,24 +8,29 @@
   user,
   ...
 }: {
-  imports = [
-    ../../nixos/configurations/base.nix
-    ./hardware-configuration.nix
-    ./limine.nix
-    ../../nixos/modules/nvidia.nix
-    ../../nixos/modules/gaming.nix
-    ../../nixos/modules/ime.nix
-    ../../nixos/modules/virtualisation.nix
-    # ../../nixos/modules/rtlsdr.nix
-    # ../../nixos/modules/gnome
-    # ../../nixos/modules/plasma
-    ../../nixos/modules/hyprland
-    ./nix-ld.nix
-    ./zfs.nix
+  imports =
+    [
+      inputs.self.modules.generic.base
+      ./hardware-configuration.nix
+      ./limine.nix
+    ]
+    ++ (with inputs.self.modules.nixos; [
+      nvidia
+      gaming
+      ime
+      virtualisation
+      # rtlsdr
+      # gnome
+      # plasma
+    ])
+    ++ [
+      ../../nixos/modules/hyprland
+      ./nix-ld.nix
+      ./zfs.nix
 
-    inputs.hex.nixosModules.hex
-    inputs.bootvine.nixosModules.default
-  ];
+      inputs.hex.nixosModules.hex
+      inputs.bootvine.nixosModules.default
+    ];
 
   programs.hex.enable = true;
 
