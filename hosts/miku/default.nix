@@ -10,7 +10,7 @@
 }: {
   imports =
     [
-      ../../nixos/configurations/base.nix
+      inputs.self.modules.generic.base
       ./hardware-configuration.nix
       ./limine.nix
     ]
