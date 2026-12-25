@@ -19,7 +19,7 @@
     # ../../nixos/modules/rtlsdr.nix
     # ../../nixos/modules/gnome
     # ../../nixos/modules/plasma
-    ../../nixos/modules/hyprland
+    inputs.self.modules.nixos.desktop
     ./nix-ld.nix
     ./zfs.nix
 

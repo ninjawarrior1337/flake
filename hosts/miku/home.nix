@@ -7,7 +7,6 @@
     ../../home/modules/shell.nix
     ../../home/modules/git.nix
     ../../home/modules/dotfiles.nix
-    ../../home/modules/dms.nix
 
     ../../home/modules/cli.nix
     ../../home/modules/devtools
@@ -20,10 +19,8 @@
     ../../home/modules/applications/spotify/spicetify.nix
   ];
 
-  # Desktop configs plus the shared mise config.
-  treelar.dotfiles.groups = ["desktop" "mise" "wallpapers"];
-
-  treelar.dms.wallpaper.enable = true;
+  # The shared mise config; the `desktop` feature adds its own groups.
+  treelar.dotfiles.groups = ["mise"];
 
   home.packages = with pkgs; [
     kagi-cli
@@ -44,7 +41,7 @@
     inputs.maizou.packages.${stdenv.hostPlatform.system}.default
 
     # `secret-tool` for Metrolist's saved-login flow; the keyring daemon
-    # itself is oo7 (services.oo7, see modules/hyprland).
+    # itself is oo7 (services.oo7, see modules/desktop/hyprland.nix).
     libsecret
   ];
 
