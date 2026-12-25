@@ -12,6 +12,7 @@
     (with inputs.self.modules.nixos; [
       audio
       networking
+      tailscale
     ])
     ++ [
       ../../nixos/configurations/base.nix
@@ -139,13 +140,6 @@
   # List packages installed in system profile. To search, run:
   # $ nix search wget
 
-  # Trust the Tailnet — Tailnet peers are already authenticated/encrypted
-  # via WireGuard, so don't filter them like the open LAN/WAN.
-  networking.firewall.trustedInterfaces = ["tailscale0"];
-  # Open UDP 41641 for reliable Tailscale direct connections
-  # (otherwise peers fall back to slow DERP relays).
-  services.tailscale.openFirewall = true;
-
   # Allow SSH remote forwards (-R) to bind to non-loopback addresses
   # so other hosts can connect through miku (sshd GatewayPorts yes).
   services.openssh.settings.GatewayPorts = "yes";
@@ -250,7 +244,6 @@
   };
 
   services.flatpak.enable = true;
-  services.tailscale.enable = true;
   services.mullvad-vpn.enable = true;
 
   # Drop a link to the current system configuration flake in to /etc.
