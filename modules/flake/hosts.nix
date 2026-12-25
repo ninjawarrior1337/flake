@@ -8,10 +8,8 @@ in {
     inherit specialArgs;
     modules = [
       ../../hosts/miku
-      ../../home/nixosModule.nix
-      inputs.home-manager.nixosModules.home-manager
+      inputs.self.modules.nixos.home-manager
       inputs.self.modules.generic.nixpkgs
-      {nixpkgs.overlays = [inputs.self.overlays.hex];}
     ];
   };
 
@@ -19,8 +17,7 @@ in {
     inherit specialArgs;
     modules = [
       ../../hosts/shiki
-      inputs.home-manager.darwinModules.home-manager
-      ../../home/nixosModule.nix
+      inputs.self.modules.darwin.home-manager
       inputs.self.modules.generic.nixpkgs
     ];
   };

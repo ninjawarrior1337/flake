@@ -3,38 +3,23 @@
   inputs,
   ...
 }: {
-  imports = [
-    inputs.hex.homeManagerModules.hex
+  imports = with inputs.self.modules.homeManager; [
+    git
+    dotfiles
 
-    ../../home/modules/shell.nix
-    ../../home/modules/git.nix
-    ../../home/modules/dotfiles.nix
-    ../../home/modules/dms.nix
+    cli
+    devtools
 
-    ../../home/modules/cli.nix
-    ../../home/modules/devtools
-
-    ../../home/modules/applications/chrome.nix
-    ../../home/modules/applications/hacking.nix
-    ../../home/modules/applications/messaging.nix
-    ../../home/modules/applications/multimedia.nix
-    # Plain Spotify instead of spicetify: ../../home/modules/applications/spotify
-    ../../home/modules/applications/spotify/spicetify.nix
+    chrome
+    hacking
+    messaging
+    multimedia
+    # Plain Spotify instead of spicetify: `spotify`
+    spicetify
   ];
 
-  # Desktop configs plus the shared mise config.
-  treelar.dotfiles.groups = ["desktop" "mise" "wallpapers"];
-
-  treelar.dms.wallpaper.enable = true;
-
-  programs.hex = {
-    enable = true;
-    # Test-fixed build, see `overlays.hex` in flake.nix.
-    package = pkgs.hex;
-    # Start `hex service` with the graphical session (niri/hyprland both
-    # activate graphical-session.target).
-    autostart = true;
-  };
+  # The shared mise config; the `desktop` feature adds its own groups.
+  treelar.dotfiles.groups = ["mise"];
 
   home.packages = with pkgs; [
     kagi-cli
@@ -55,7 +40,7 @@
     inputs.maizou.packages.${stdenv.hostPlatform.system}.default
 
     # `secret-tool` for Metrolist's saved-login flow; the keyring daemon
-    # itself is oo7 (services.oo7, see modules/hyprland).
+    # itself is oo7 (services.oo7, see modules/desktop/hyprland.nix).
     libsecret
   ];
 

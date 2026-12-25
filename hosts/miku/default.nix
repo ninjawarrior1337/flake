@@ -10,9 +10,13 @@
 }: {
   imports =
     [
-      inputs.self.modules.generic.base
       ./hardware-configuration.nix
       ./limine.nix
+      ./nix-ld.nix
+      ./zfs.nix
+
+      inputs.bootvine.nixosModules.default
+      inputs.self.modules.generic.base
     ]
     ++ (with inputs.self.modules.nixos; [
       nvidia
@@ -22,24 +26,14 @@
       # rtlsdr
       # gnome
       # plasma
-    ])
-    ++ [
-      ../../nixos/modules/hyprland
-      ./nix-ld.nix
-      ./zfs.nix
-
-      inputs.hex.nixosModules.hex
-      inputs.bootvine.nixosModules.default
-    ];
-
-  programs.hex.enable = true;
+      desktop
+      shell
+      hex
+    ]);
 
   # Live tree of pending systemd jobs on the boot console instead of the
   # scrolling log; shown from the (systemd) initrd through shutdown.
   services.bootvine.enable = true;
-
-  # Test-fixed build, see `overlays.hex` in flake.nix.
-  programs.hex.package = pkgs.hex;
 
   # IBM Plex Sans JP with built-in furigana, built offline with the furifont CLI.
   fonts.packages = [pkgs.furifont-plex-sans];
@@ -114,7 +108,6 @@
   services.xserver.enable = true;
 
   programs.git.enable = true;
-  programs.starship.enable = true;
 
   # Configure keymap in X11
   services.xserver = {

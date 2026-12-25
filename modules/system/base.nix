@@ -42,8 +42,6 @@
         iotop
       ];
 
-    programs.zsh.enable = true;
-
     security.pki.certificateFiles = [
       ../../EikyuuRootA1.pem
     ];
