@@ -7,7 +7,7 @@
   imports = [
     ../../nixos/configurations/base.nix
     ./brew.nix
-    ../../nixos/modules/darwin
+    inputs.self.modules.darwin.macos-defaults
     ../../nixos/modules/fonts.nix
   ];
 
