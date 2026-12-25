@@ -5,10 +5,10 @@
   ...
 }: {
   imports = [
-    ../base.nix
+    ../../nixos/configurations/base.nix
     ./brew.nix
-    ../../modules/darwin
-    ../../modules/fonts.nix
+    ../../nixos/modules/darwin
+    ../../nixos/modules/fonts.nix
   ];
 
   networking.hostName = "shiki";

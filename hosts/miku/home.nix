@@ -6,20 +6,20 @@
   imports = [
     inputs.hex.homeManagerModules.hex
 
-    ../modules/shell.nix
-    ../modules/git.nix
-    ../modules/dotfiles.nix
-    ../modules/dms.nix
+    ../../home/modules/shell.nix
+    ../../home/modules/git.nix
+    ../../home/modules/dotfiles.nix
+    ../../home/modules/dms.nix
 
-    ../modules/cli.nix
-    ../modules/devtools
+    ../../home/modules/cli.nix
+    ../../home/modules/devtools
 
-    ../modules/applications/chrome.nix
-    ../modules/applications/hacking.nix
-    ../modules/applications/messaging.nix
-    ../modules/applications/multimedia.nix
-    # Plain Spotify instead of spicetify: ../modules/applications/spotify
-    ../modules/applications/spotify/spicetify.nix
+    ../../home/modules/applications/chrome.nix
+    ../../home/modules/applications/hacking.nix
+    ../../home/modules/applications/messaging.nix
+    ../../home/modules/applications/multimedia.nix
+    # Plain Spotify instead of spicetify: ../../home/modules/applications/spotify
+    ../../home/modules/applications/spotify/spicetify.nix
   ];
 
   # Desktop configs plus the shared mise config.

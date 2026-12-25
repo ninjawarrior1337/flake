@@ -1,10 +1,10 @@
 {pkgs, ...}: {
   imports = [
-    ../modules/shell.nix
-    ../modules/git.nix
-    ../modules/dotfiles.nix
-    ../modules/cli.nix
-    ../modules/devtools
+    ../../home/modules/shell.nix
+    ../../home/modules/git.nix
+    ../../home/modules/dotfiles.nix
+    ../../home/modules/cli.nix
+    ../../home/modules/devtools
   ];
 
   # Only the shared mise config; desktop dotfiles are Linux-only.
