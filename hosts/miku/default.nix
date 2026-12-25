@@ -31,6 +31,7 @@
     tailscale
     containers
     locale
+    nix-maintenance
   ]);
 
   programs.hex.enable = true;
@@ -125,42 +126,9 @@
   # so other hosts can connect through miku (sshd GatewayPorts yes).
   services.openssh.settings.GatewayPorts = "yes";
 
-  nix.settings = {
-    auto-optimise-store = true;
-    trusted-users = [
-      "root"
-      "@wheel"
-    ];
-  };
-
-  system.autoUpgrade = {
-    enable = false;
-    flake = "github:ninjawarrior1337/flake";
-    dates = "3:00";
-    flags = [
-      "--accept-flake-config"
-    ];
-
-    allowReboot = true;
-    rebootWindow = {
-      lower = "02:00";
-      upper = "05:00";
-    };
-  };
-
   services.zfs.autoScrub.enable = true;
   services.zfs.trim.enable = true;
   zramSwap.enable = true;
-
-  programs.nh = {
-    enable = true;
-    flake = "${config.users.users.${user}.home}/.flake";
-    clean = {
-      enable = true;
-      dates = "weekly";
-      extraArgs = "--keep-since 4d --keep 3";
-    };
-  };
 
   systemd.services.alsa-disable-auto-mute = {
     description = "Disable ALSA auto-mute and unmute the rear line-out";
