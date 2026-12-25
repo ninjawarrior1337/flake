@@ -13,6 +13,7 @@
       audio
       networking
       tailscale
+      containers
     ])
     ++ [
       ../../nixos/configurations/base.nix
@@ -131,7 +132,6 @@
     description = "Treelar";
     extraGroups = [
       "wheel"
-      "docker"
       "dialout"
     ];
     shell = pkgs.zsh;
@@ -143,17 +143,6 @@
   # Allow SSH remote forwards (-R) to bind to non-loopback addresses
   # so other hosts can connect through miku (sshd GatewayPorts yes).
   services.openssh.settings.GatewayPorts = "yes";
-
-  virtualisation = {
-    docker = {
-      enable = true;
-    };
-    podman = {
-      enable = true;
-      defaultNetwork.settings.dns_enabled = true;
-    };
-    # waydroid.enable = true;
-  };
 
   nix.settings = {
     auto-optimise-store = true;
@@ -219,7 +208,6 @@
     discord
 
     openiscsi
-    distrobox
 
     # For debugging and troubleshooting Secure Boot.
     sbctl
