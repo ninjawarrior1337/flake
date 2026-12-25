@@ -2,10 +2,8 @@
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 {
-  config,
   pkgs,
   inputs,
-  user,
   ...
 }: {
   imports = [
@@ -34,6 +32,7 @@
     nix-maintenance
     peripherals
     flatpak
+    user-account
   ]);
 
   programs.hex.enable = true;
@@ -94,17 +93,6 @@
 
   # Enable touchpad support (enabled default in most desktopManager).
   # services.xserver.libinput.enable = true;
-
-  # Define a user account. Don't forget to set a password with ‘passwd’.
-  users.users.${user} = {
-    isNormalUser = true;
-    description = "Treelar";
-    extraGroups = [
-      "wheel"
-      "dialout"
-    ];
-    shell = pkgs.zsh;
-  };
 
   # List packages installed in system profile. To search, run:
   # $ nix search wget
