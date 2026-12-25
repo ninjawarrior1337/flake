@@ -11,7 +11,7 @@
       lib.optionals pkgs.stdenv.hostPlatform.isLinux [
         arduino-ide
         jetbrains-toolbox
-        lmstudio
+        unsloth-desktop
         vm-curator
       ];
   };
