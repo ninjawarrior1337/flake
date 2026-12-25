@@ -11,6 +11,7 @@
   imports =
     (with inputs.self.modules.nixos; [
       audio
+      networking
     ])
     ++ [
       ../../nixos/configurations/base.nix
@@ -82,14 +83,6 @@
 
   networking.hostName = "miku"; # Define your hostname.
   networking.hostId = "66cf12fc";
-  # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
-
-  # Configure network proxy if necessary
-  # networking.proxy.default = "http://user:password@proxy:port/";
-  # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
-
-  # Enable networking
-  networking.networkmanager.enable = true;
 
   # Set your time zone.
   time.timeZone = "America/Los_Angeles";
@@ -136,7 +129,6 @@
     isNormalUser = true;
     description = "Treelar";
     extraGroups = [
-      "networkmanager"
       "wheel"
       "docker"
       "dialout"
@@ -146,15 +138,6 @@
 
   # List packages installed in system profile. To search, run:
   # $ nix search wget
-
-  # Open ports in the firewall.
-  networking.firewall.allowedTCPPorts = [
-    22
-    53317
-  ];
-  networking.firewall.allowedUDPPorts = [53317];
-  # Or disable the firewall altogether.
-  networking.firewall.enable = true;
 
   # Trust the Tailnet — Tailnet peers are already authenticated/encrypted
   # via WireGuard, so don't filter them like the open LAN/WAN.
