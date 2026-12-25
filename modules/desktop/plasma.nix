@@ -4,10 +4,7 @@
     lib,
     ...
   }: {
-    services.displayManager.plasma-login-manager = {
-      enable = true;
-      theme = "breeze";
-    };
+    services.displayManager.plasma-login-manager.enable = true;
     services.displayManager.defaultSession = lib.mkDefault "plasma";
 
     services.desktopManager.plasma6.enable = true;
