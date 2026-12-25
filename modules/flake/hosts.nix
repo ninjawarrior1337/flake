@@ -11,7 +11,6 @@ in {
       ../../home/nixosModule.nix
       inputs.home-manager.nixosModules.home-manager
       inputs.self.modules.generic.nixpkgs
-      {nixpkgs.overlays = [inputs.self.overlays.hex];}
     ];
   };
 

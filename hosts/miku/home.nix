@@ -4,8 +4,6 @@
   ...
 }: {
   imports = [
-    inputs.hex.homeManagerModules.hex
-
     ../../home/modules/shell.nix
     ../../home/modules/git.nix
     ../../home/modules/dotfiles.nix
@@ -26,15 +24,6 @@
   treelar.dotfiles.groups = ["desktop" "mise" "wallpapers"];
 
   treelar.dms.wallpaper.enable = true;
-
-  programs.hex = {
-    enable = true;
-    # Test-fixed build, see `overlays.hex` in flake.nix.
-    package = pkgs.hex;
-    # Start `hex service` with the graphical session (niri/hyprland both
-    # activate graphical-session.target).
-    autostart = true;
-  };
 
   home.packages = with pkgs; [
     kagi-cli

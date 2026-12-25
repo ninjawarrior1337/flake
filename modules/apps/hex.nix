@@ -16,4 +16,31 @@
           ];
       });
     };
+
+  flake.modules.nixos.hex = {pkgs, ...}: {
+    imports = [inputs.hex.nixosModules.hex];
+
+    nixpkgs.overlays = [inputs.self.overlays.hex];
+
+    programs.hex = {
+      enable = true;
+      # Test-fixed build, see `overlays.hex` above.
+      package = pkgs.hex;
+    };
+
+    home-manager.sharedModules = [inputs.self.modules.homeManager.hex];
+  };
+
+  flake.modules.homeManager.hex = {pkgs, ...}: {
+    imports = [inputs.hex.homeManagerModules.hex];
+
+    programs.hex = {
+      enable = true;
+      # Test-fixed build, see `overlays.hex` above.
+      package = pkgs.hex;
+      # Start `hex service` with the graphical session (niri/hyprland both
+      # activate graphical-session.target).
+      autostart = true;
+    };
+  };
 }
