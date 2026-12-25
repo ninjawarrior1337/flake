@@ -8,24 +8,28 @@
   user,
   ...
 }: {
-  imports = [
-    ../../nixos/configurations/base.nix
-    ./hardware-configuration.nix
-    ./limine.nix
-    ../../nixos/modules/nvidia.nix
-    ../../nixos/modules/gaming.nix
-    ../../nixos/modules/ime.nix
-    ../../nixos/modules/virtualisation.nix
-    # ../../nixos/modules/rtlsdr.nix
-    # ../../nixos/modules/gnome
-    # ../../nixos/modules/plasma
-    ../../nixos/modules/hyprland
-    ./nix-ld.nix
-    ./zfs.nix
+  imports =
+    (with inputs.self.modules.nixos; [
+      audio
+    ])
+    ++ [
+      ../../nixos/configurations/base.nix
+      ./hardware-configuration.nix
+      ./limine.nix
+      ../../nixos/modules/nvidia.nix
+      ../../nixos/modules/gaming.nix
+      ../../nixos/modules/ime.nix
+      ../../nixos/modules/virtualisation.nix
+      # ../../nixos/modules/rtlsdr.nix
+      # ../../nixos/modules/gnome
+      # ../../nixos/modules/plasma
+      ../../nixos/modules/hyprland
+      ./nix-ld.nix
+      ./zfs.nix
 
-    inputs.hex.nixosModules.hex
-    inputs.bootvine.nixosModules.default
-  ];
+      inputs.hex.nixosModules.hex
+      inputs.bootvine.nixosModules.default
+    ];
 
   programs.hex.enable = true;
 
@@ -122,47 +126,7 @@
   # Enable CUPS to print documents.
   services.printing.enable = true;
 
-  # Enable sound with pipewire.
-  services.pulseaudio.enable = false;
-  security.rtkit.enable = true;
   security.polkit.enable = true;
-  services.pipewire = {
-    enable = true;
-    alsa.enable = true;
-    alsa.support32Bit = true;
-    pulse.enable = true;
-    wireplumber = {
-      extraConfig = {
-        "91-suspend-audio-disable" = {
-          "monitor.alsa.rules" = [
-            {
-              matches = [
-                {
-                  # Matches all sinks
-                  "node.name" = "~alsa_output.*";
-                }
-              ];
-              actions = {
-                "update-props" = {
-                  "session.suspend-timeout-seconds" = 0;
-                };
-              };
-            }
-          ];
-        };
-      };
-    };
-    extraConfig.pipewire = {
-      "91-raop-discover" = {
-        context.modules = [
-          {
-            name = "libpipewire-module-raop-discover";
-            args = {};
-          }
-        ];
-      };
-    };
-  };
 
   # Enable touchpad support (enabled default in most desktopManager).
   # services.xserver.libinput.enable = true;
