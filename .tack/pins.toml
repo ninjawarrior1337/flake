@@ -103,3 +103,7 @@ group = "apps"
 [inputs.zen-browser.follows]
 home-manager = "home-manager"
 nixpkgs = "nixpkgs"
+
+[inputs.import-tree]
+url = "gh:denful/import-tree"
+group = "core"
