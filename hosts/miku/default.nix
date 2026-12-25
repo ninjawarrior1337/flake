@@ -23,6 +23,7 @@
     ./nix-ld.nix
     ./zfs.nix
 
+    inputs.self.modules.nixos.shell
     inputs.self.modules.nixos.hex
     inputs.bootvine.nixosModules.default
   ];
@@ -104,7 +105,6 @@
   services.xserver.enable = true;
 
   programs.git.enable = true;
-  programs.starship.enable = true;
 
   # Configure keymap in X11
   services.xserver = {

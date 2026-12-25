@@ -9,6 +9,7 @@
     ./brew.nix
     ../../nixos/modules/darwin
     ../../nixos/modules/fonts.nix
+    inputs.self.modules.darwin.shell
   ];
 
   networking.hostName = "shiki";
@@ -48,8 +49,6 @@
     home = "/Users/${user}";
   };
 
-  # Create /etc/zshrc that loads the nix-darwin environment.
-  programs.zsh.enable = true; # default shell on catalina
   # programs.fish.enable = true;
 
   # Used for backwards compatibility, please read the changelog before changing.

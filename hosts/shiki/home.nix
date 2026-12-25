@@ -1,6 +1,5 @@
 {pkgs, ...}: {
   imports = [
-    ../../home/modules/shell.nix
     ../../home/modules/git.nix
     ../../home/modules/dotfiles.nix
     ../../home/modules/cli.nix
