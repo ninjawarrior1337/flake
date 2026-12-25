@@ -3,19 +3,19 @@
   inputs,
   ...
 }: {
-  imports = [
-    ../../home/modules/git.nix
-    ../../home/modules/dotfiles.nix
+  imports = with inputs.self.modules.homeManager; [
+    git
+    dotfiles
 
-    ../../home/modules/cli.nix
-    ../../home/modules/devtools
+    cli
+    devtools
 
-    ../../home/modules/applications/chrome.nix
-    ../../home/modules/applications/hacking.nix
-    ../../home/modules/applications/messaging.nix
-    ../../home/modules/applications/multimedia.nix
-    # Plain Spotify instead of spicetify: ../../home/modules/applications/spotify
-    ../../home/modules/applications/spotify/spicetify.nix
+    chrome
+    hacking
+    messaging
+    multimedia
+    # Plain Spotify instead of spicetify: `spotify`
+    spicetify
   ];
 
   # The shared mise config; the `desktop` feature adds its own groups.

@@ -17,7 +17,7 @@
 #
 # The default images are tracked in dotfiles/.wallpapers and linked to
 # ~/.wallpapers by the `wallpapers` dotfiles group (see
-# home/modules/dotfiles.nix).
+# modules/cli/dotfiles.nix).
 {
   flake.modules.homeManager.desktop = {
     config,

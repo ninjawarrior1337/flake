@@ -1,9 +1,13 @@
-{pkgs, ...}: {
-  imports = [
-    ../../home/modules/git.nix
-    ../../home/modules/dotfiles.nix
-    ../../home/modules/cli.nix
-    ../../home/modules/devtools
+{
+  pkgs,
+  inputs,
+  ...
+}: {
+  imports = with inputs.self.modules.homeManager; [
+    git
+    dotfiles
+    cli
+    devtools
   ];
 
   # Only the shared mise config; desktop dotfiles are Linux-only.
