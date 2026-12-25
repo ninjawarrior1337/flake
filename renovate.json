@@ -1,27 +1,9 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Nix inputs are pinned by tack (`just update`), so Renovate only maintains GitHub Actions.",
   "extends": ["config:recommended"],
   "timezone": "America/Los_Angeles",
   "labels": ["dependencies", "automated"],
   "schedule": ["before 4am on Friday"],
-  "nix": {
-    "enabled": true
-  },
-  "lockFileMaintenance": {
-    "enabled": true,
-    "automerge": true,
-    "schedule": ["before 4am on Friday"]
-  },
-  "packageRules": [
-    {
-      "description": "Group all nix flake input lock updates into one PR (matching existing workflow behavior)",
-      "matchManagers": ["nix"],
-      "matchUpdateTypes": ["digest", "patch", "minor", "major"],
-      "groupName": "Nix flake inputs",
-      "labels": ["dependencies", "automated"]
-    }
-  ],
-  "enabledManagers": ["nix"],
-  "prHourlyLimit": 4,
-  "prConcurrentLimit": 10
+  "enabledManagers": ["github-actions"]
 }

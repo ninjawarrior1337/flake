@@ -243,7 +243,7 @@
 
   programs.nh = {
     enable = true;
-    flake = "${config.users.users.${user}.home}/flake";
+    flake = "${config.users.users.${user}.home}/.flake";
     clean = {
       enable = true;
       dates = "weekly";

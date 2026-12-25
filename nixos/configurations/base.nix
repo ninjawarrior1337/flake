@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  inputs,
   pkgs,
   user,
   ...
@@ -44,6 +43,6 @@
   programs.zsh.enable = true;
 
   security.pki.certificateFiles = [
-    "${inputs.self}/EikyuuRootA1.pem"
+    ../../EikyuuRootA1.pem
   ];
 }

@@ -18,7 +18,7 @@ update-helium:
     nix run .#update-helium
 
 update: update-helium
-    nix flake update
+    tack update
 
 up: update boot
 

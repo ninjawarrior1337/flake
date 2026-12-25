@@ -1,13 +1,12 @@
 {
   config,
   inputs,
-  system,
   user,
   ...
 }: {
   home-manager.useGlobalPkgs = true;
   home-manager.useUserPackages = true;
-  home-manager.extraSpecialArgs = {inherit inputs system;};
+  home-manager.extraSpecialArgs = {inherit inputs;};
   home-manager.backupFileExtension = "bak";
 
   # Per-host user config, selected by hostname so the profiles stay one

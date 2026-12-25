@@ -49,10 +49,10 @@
     };
 
     nixosConfigurations = {
-      miku = nixpkgs.lib.nixosSystem rec {
+      miku = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
         specialArgs = {
-          inherit inputs user system;
+          inherit inputs user;
         };
         modules = [
           ./nixos/configurations/miku/configuration.nix
