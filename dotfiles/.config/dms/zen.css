@@ -12,6 +12,12 @@
   --zen-main-browser-background-toolbar: #0d0e12 !important;
 }
 
+/* Zen popups use --arrowpanel-background, but text comes from --panel-text-color (MenuText). */
+menupopup,
+panel {
+  --panel-text-color: #e3e5f0 !important;
+}
+
 #zen-browser-background {
   --zen-main-browser-background: #0d0e12 !important;
   --zen-background-opacity: 1 !important;

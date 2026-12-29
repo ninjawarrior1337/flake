@@ -1,0 +1,54 @@
+{
+  "apps": [
+    {
+      "id": "anomaly.hex",
+      "shortcuts": [
+        {
+          "id": "dictation-LOGO-v",
+          "description": "Dictation",
+          "triggers": [
+            "Super+v"
+          ],
+          "preferred": [
+            "Super+v"
+          ]
+        },
+        {
+          "id": "paste-last-CTRL-ALT-v",
+          "description": "Paste last dictation",
+          "triggers": [
+            "Ctrl+Alt+v"
+          ],
+          "preferred": [
+            "Ctrl+Alt+v"
+          ]
+        },
+        {
+          "id": "capture-F9",
+          "description": "Annotate",
+          "triggers": [
+            "F9"
+          ],
+          "preferred": [
+            "F9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "discord",
+      "shortcuts": [
+        {
+          "id": "discord-toggle-deafen",
+          "description": "Toggle Deafen",
+          "triggers": [
+            "Shift+Alt+d"
+          ],
+          "preferred": [
+            "Shift+Alt+d"
+          ]
+        }
+      ]
+    }
+  ]
+}
