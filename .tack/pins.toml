@@ -72,7 +72,7 @@ group = "apps"
 nixpkgs = "nixpkgs"
 
 [inputs.niri]
-url = "gh:niri-wm/niri/main"
+url = "gh:niri-wm/niri/v26.12"
 group = "apps"
 
 [inputs.niri.follows]
