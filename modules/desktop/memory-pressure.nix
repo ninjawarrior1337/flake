@@ -48,10 +48,16 @@
           };
       };
 
-      # When swap is nearly full, kill the app using the most of it.
       app = {
         overrideStrategy = "asDropin";
-        sliceConfig.ManagedOOMSwap = "kill";
+        sliceConfig = {
+          # When swap is nearly full, kill the app using the most of it.
+          ManagedOOMSwap = "kill";
+          # Repeated from enableUserSlices: its drop-in for all slices is also
+          # named overrides.conf, so this one replaces it for app.slice.
+          ManagedOOMMemoryPressure = "kill";
+          ManagedOOMMemoryPressureLimit = "80%";
+        };
       };
     };
 
@@ -59,7 +65,19 @@
     # be protected too, so start each one in its own scope.
     systemd.user.services.dms = {
       environment.DMS_DEFAULT_LAUNCH_PREFIX = "systemd-run --user --scope --collect --quiet --slice=app.slice --";
-      serviceConfig.Slice = "session.slice";
+      serviceConfig = {
+        Slice = "session.slice";
+        MemoryLow = "640M";
+      };
     };
+
+    # Split session.slice's protection explicitly. Otherwise it is shared by
+    # usage, and the file cache of vicinae's indexer takes most of it. Keep the
+    # sum below `protection`; the rest is left for PipeWire and the like.
+    systemd.user.services.niri.serviceConfig = {
+      MemoryMin = "192M";
+      MemoryLow = "384M";
+    };
+    systemd.user.services.vicinae.serviceConfig.MemoryLow = "256M";
   };
 }
