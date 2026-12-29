@@ -33,6 +33,7 @@
       },
       "applications": {
          "preferences": {
+            "launchPrefix": "systemd-run --user --scope --collect --quiet --slice=app.slice --",
             "paths": [
                "/home/ninjawarrior1337/.local/share/applications",
                "/nix/store/6x1jyfy3qp33b6q5xizx4rxjvk94pgkx-vicinae-0.19.6/share/applications",

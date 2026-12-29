@@ -13,7 +13,7 @@ include "main-workspace.kdl"
 
 spawn-at-startup "fcitx5" "-d"
 spawn-sh-at-startup "discord"
-spawn-at-startup "vicinae" "server"
+// vicinae is started by systemd (modules/desktop/vicinae.nix)
 
 input {
     keyboard {
@@ -111,19 +111,8 @@ output "HP Inc. HP E243 CNK8211RYD" {
     }
 }
 
-environment {
-    QT_QPA_PLATFORM "wayland"
-    XDG_SESSION_TYPE "wayland"
-    LIBVA_DRIVER_NAME "nvidia"
-    XMODIFIERS "@im=fcitx"
-    QT_IM_MODULE "fcitx"
-    // GTK_IM_MODULE intentionally unset — GTK3/4 use text-input-v3 natively
-    SDL_IM_MODULE "fcitx"
-    _JAVA_AWT_WM_NONREPARENTING "1"
-    // Keep GTK4 off the Vulkan renderer: the NVIDIA Vulkan Wayland WSI
-    // segfaults inside wl_display dispatch during gdk_vulkan_context_begin_frame.
-    GSK_RENDERER "ngl"
-}
+// Environment variables are set for the whole session in
+// modules/desktop/session-env.nix, so systemd services get them too.
 
 // Settings that influence how windows are positioned and sized.
 // Find more information on the wiki:
