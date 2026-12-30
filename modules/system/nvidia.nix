@@ -39,7 +39,25 @@
       powerManagement.finegrained = false;
       open = lib.mkDefault false;
       nvidiaSettings = true;
-      package = config.boot.kernelPackages.nvidiaPackages.latest;
+      # Stops failed GPU VA mappings from corrupting the open module's
+      # DevMemoryTable, which freezes the whole desktop.
+      # Remove once NVIDIA/open-gpu-kernel-modules#1542 is merged.
+      package = config.boot.kernelPackages.nvidiaPackages.latest.overrideAttrs (old: {
+        passthru =
+          old.passthru
+          // {
+            open = old.passthru.open.overrideAttrs (o: {
+              patches =
+                (o.patches or [])
+                ++ [
+                  (pkgs.fetchurl {
+                    url = "https://github.com/NVIDIA/open-gpu-kernel-modules/commit/4e49e2a954817b8a76e1a9cc866f260ea0f93351.patch";
+                    hash = "sha256-iGe2P4mx7oTsJQysPXwvz5MB1YCZiX04LiNd5+yqYQk=";
+                  })
+                ];
+            });
+          };
+      });
     };
   };
 }
