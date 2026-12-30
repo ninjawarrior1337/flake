@@ -8,7 +8,7 @@
         "all"
       ],
       "showOnLastDisplay": true,
-      "position": 1,
+      "position": 2,
       "mode": "compact",
       "middleClickAction": "close",
       "taskbarAlign": "center",
@@ -445,5 +445,6 @@
   "useAutoLocation": true,
   "acSuspendTimeout": 10800,
   "motionDuration": 0,
-  "controlCenterColumns": 8
+  "controlCenterColumns": 8,
+  "niriOverviewOverlayEnabled": false
 }
