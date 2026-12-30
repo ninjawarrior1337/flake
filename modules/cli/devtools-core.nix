@@ -41,6 +41,7 @@
         fd
         jujutsu
         gh
+        forgejo-cli
         nixd
         alejandra
         hyperfine
