@@ -293,7 +293,7 @@ hl.config({
         kb_layout     = "us",
         kb_variant    = "",
         kb_model      = "",
-        kb_options    = "altwin:swap_lalt_lwin", -- swap physical left Alt <-> left Win
+        kb_options    = "", -- left Alt/Win are swapped by keyd (modules/desktop/keyd.nix)
         kb_rules      = "",
 
         follow_mouse  = 1,
@@ -325,7 +325,7 @@ hl.device({
 ---- KEYBINDINGS ----
 ---------------------
 
-local mainMod = "META" -- Meta/Super (lands on the physical left Alt key after the altwin swap)
+local mainMod = "META" -- Meta/Super (lands on the physical left Alt key after the keyd swap)
 
 -- Example binds, see https://wiki.hypr.land/configuring/core/binds/ for more
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(terminal))

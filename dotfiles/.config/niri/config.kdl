@@ -25,7 +25,7 @@ input {
             // layout "us,ru"
             layout "us"
 
-            options "compose:ralt,altwin:swap_alt_win"
+            options "compose:ralt"
             // options "grp:win_space_toggle,compose:ralt,ctrl:nocaps"
 
             // If this section is empty, niri will fetch xkb settings
@@ -461,7 +461,10 @@ binds {
     // Open/close the Overview: a zoomed-out view of workspaces and windows.
     // You can also move the mouse into the top-left hot corner,
     // or do a four-finger swipe up on a touchpad.
-    Mod+O repeat=false { toggle-overview; }
+    // Tap Mod by itself. Doesn't trigger if anything else is pressed while it's held.
+    Mod {
+        release { toggle-overview; }
+    }
     Mod+MouseForward repeat=false { toggle-overview; }
 
     Mod+Q repeat=false { close-window; }
