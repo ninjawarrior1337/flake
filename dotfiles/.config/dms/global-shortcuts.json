@@ -42,10 +42,10 @@
           "id": "discord-toggle-deafen",
           "description": "Toggle Deafen",
           "triggers": [
-            "Shift+Alt+d"
+            "Alt+d"
           ],
           "preferred": [
-            "Shift+Alt+d"
+            "Alt+d"
           ]
         }
       ]

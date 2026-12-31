@@ -446,5 +446,6 @@
   "acSuspendTimeout": 10800,
   "motionDuration": 0,
   "controlCenterColumns": 8,
-  "niriOverviewOverlayEnabled": false
+  "niriOverviewOverlayEnabled": true,
+  "niriOverviewLauncherStyle": "spotlight"
 }
